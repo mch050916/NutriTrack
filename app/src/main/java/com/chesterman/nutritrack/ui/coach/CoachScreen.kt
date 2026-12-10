@@ -55,7 +55,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -73,9 +72,7 @@ data class CoachState(
 class CoachViewModel(private val c: AppContainer) : ViewModel() {
     private val userId = c.accounts.currentUserId
 
-    val patient: StateFlow<Patient?> = userId
-        .flatMapLatest { if (it == null) flowOf(null) else c.patients.observe(it) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val patient: StateFlow<Patient?> = c.accounts.currentPatient.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val history: StateFlow<List<CoachTip>> = userId
         .flatMapLatest { if (it == null) emptyFlow() else c.coach.tips(it) }

@@ -3,6 +3,10 @@ package com.chesterman.nutritrack.data
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,6 +21,10 @@ class AccountRepository(
     val currentUserId: StateFlow<String?> = _currentUserId.asStateFlow()
 
     val userIds = patients.observeIds()
+
+    /** The logged-in patient, kept up to date from the database (null when logged out). */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val currentPatient: Flow<Patient?> = currentUserId.flatMapLatest { id -> if (id == null) flowOf(null) else patients.observe(id) }
 
     suspend fun login(userId: String, password: String): Result<Unit> = attempt {
         val patient = patients.get(userId)

@@ -31,19 +31,13 @@ import com.chesterman.nutritrack.ui.Page
 import com.chesterman.nutritrack.ui.ScoreRing
 import com.chesterman.nutritrack.ui.SectionCard
 import com.chesterman.nutritrack.ui.appViewModel
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 
 /** The logged-in patient, kept up to date from the database. Shared by Home, Insights and Settings. */
 class ProfileViewModel(private val c: AppContainer) : ViewModel() {
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val patient: StateFlow<Patient?> = c.accounts.currentUserId
-        .flatMapLatest { id -> if (id == null) flowOf(null) else c.patients.observe(id) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val patient: StateFlow<Patient?> = c.accounts.currentPatient.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun logout() = c.accounts.logout()
 }
