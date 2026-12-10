@@ -64,7 +64,24 @@ GENAI_API_KEY=your-key-here
 
 Without a key the app still builds and runs. The AI buttons then show a message asking for one.
 
-**Demo data:** patient IDs and phone numbers are in `app/src/main/assets/patients.csv`. The clinician key is `dollar-entry-apples`. It's a demo value checked on the device, so treat it as a placeholder, not real access control.
+## Demo accounts
+
+A fresh install creates two accounts that have the questionnaire done, so logging in goes straight to the main app:
+
+| ID | Password | Name | Shows |
+|----|----------|------|-------|
+| `1` | `secret1` | Alex | Low score (43.8), fruit 0/10, so NutriCoach suggests eating more fruit |
+| `2` | `secret2` | Sam | Higher score (47.3), fruit 7.5/10 |
+
+To try each feature:
+
+1. **Claim an account (first visit):** on the login screen tap *First visit? Claim your account*. Use any other ID with its phone number from `app/src/main/assets/patients.csv`, for example ID `4` with phone `61436567330`.
+2. **Questionnaire:** a newly claimed account lands here. Logged-in users can reopen it with the pencil on Home or *Edit my questionnaire* in Settings.
+3. **Home and Insights:** the total score, and the breakdown across 12 food groups. *Share* sends your score to another app.
+4. **NutriCoach:** search a fruit (for example `banana`) for its nutrition facts. *New tip* needs a Gemini API key (see above).
+5. **Clinician dashboard:** go to Settings, then *Clinician dashboard*, and enter the key `dollar-entry-apples`. It shows the average score by sex, and *Find patterns* (needs the API key) asks Gemini for patterns.
+
+The clinician key is a demo value checked on the device, not real access control. The demo passwords are public, so don't reuse them anywhere.
 
 ## Tech
 

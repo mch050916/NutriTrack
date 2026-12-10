@@ -10,6 +10,7 @@ import com.chesterman.nutritrack.data.FruityviceApi
 import com.chesterman.nutritrack.data.NutriTrackDatabase
 import com.chesterman.nutritrack.data.attempt
 import com.chesterman.nutritrack.data.parsePatients
+import com.chesterman.nutritrack.data.seedDemoAccounts
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -46,6 +47,7 @@ class AppContainer(context: Context) {
             _seedState.value = attempt {
                 if (patients.count() == 0) {
                     patients.insertAll(context.assets.open("patients.csv").bufferedReader().use(::parsePatients))
+                    seedDemoAccounts(patients, questionnaires)
                 }
             }.fold(onSuccess = { SeedState.READY }, onFailure = { Log.e("NutriTrack", "Seeding failed", it); SeedState.FAILED })
         }
