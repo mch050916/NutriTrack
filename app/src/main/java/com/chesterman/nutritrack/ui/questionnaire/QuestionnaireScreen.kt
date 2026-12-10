@@ -2,6 +2,14 @@
 
 package com.chesterman.nutritrack.ui.questionnaire
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -149,7 +157,7 @@ private fun PersonaPicker(selected: String?, onSelect: (String) -> Unit) {
                     if (isSelected) 2.dp else 1.dp,
                     if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                 ),
-                modifier = Modifier.size(width = 112.dp, height = 136.dp),
+                modifier = Modifier.widthIn(min = 112.dp, max = 176.dp).heightIn(min = 136.dp).semantics { this.selected = isSelected },
             ) {
                 Column(Modifier.fillMaxWidth().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Image(painterResource(persona.image), contentDescription = null, modifier = Modifier.size(72.dp).clip(CircleShape))
@@ -164,7 +172,7 @@ private fun PersonaPicker(selected: String?, onSelect: (String) -> Unit) {
             onDismissRequest = { showing = null },
             icon = { Image(painterResource(persona.image), contentDescription = null, modifier = Modifier.size(96.dp).clip(CircleShape)) },
             title = { Text(persona.name) },
-            text = { Text(persona.description) },
+            text = { Text(persona.description, Modifier.verticalScroll(rememberScrollState())) },
             confirmButton = { Button(onClick = { onSelect(persona.name); showing = null }) { Text("That's me") } },
             dismissButton = { TextButton(onClick = { showing = null }) { Text("Back") } },
         )
@@ -176,7 +184,7 @@ private fun TimeRow(label: String, time: LocalTime, onChange: (LocalTime) -> Uni
     var picking by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        OutlinedButton(onClick = { picking = true }) { Text(time.toString()) }
+        OutlinedButton(onClick = { picking = true }, modifier = Modifier.semantics { contentDescription = "$label, $time" }) { Text(time.toString()) }
     }
     if (picking) {
         val state = rememberTimePickerState(time.hour, time.minute, is24Hour = true)

@@ -1,5 +1,9 @@
 package com.chesterman.nutritrack.ui.auth
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -95,8 +99,10 @@ fun WelcomeScreen(onStart: () -> Unit) {
     val seedState by vm.seedState.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
 
+    BoxWithConstraints(Modifier.fillMaxSize()) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+        // Scrolls in landscape / large fonts; min height keeps it centred otherwise.
+        modifier = Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight).fillMaxWidth().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
@@ -126,6 +132,7 @@ fun WelcomeScreen(onStart: () -> Unit) {
             }
             SeedState.FAILED -> ErrorText("Couldn't load the patient data. Reinstall the app or contact your clinician.")
         }
+    }
     }
 }
 

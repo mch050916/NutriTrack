@@ -1,5 +1,6 @@
 package com.chesterman.nutritrack.ui.home
 
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -65,7 +66,7 @@ fun HomeScreen(onEditQuestionnaire: () -> Unit, onSeeBreakdown: () -> Unit) {
         SectionCard {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Your food quality score", style = MaterialTheme.typography.titleMedium)
-                ScoreRing(patient?.totalScore ?: 0.0)
+                patient?.let { ScoreRing(it.totalScore) } ?: CircularProgressIndicator()
                 FilledTonalButton(onClick = onSeeBreakdown) { Text("See the breakdown") }
             }
         }

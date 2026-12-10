@@ -90,8 +90,9 @@ fun ClinicianDashboardScreen(onBack: () -> Unit) {
 
     DetailScaffold("Clinician dashboard", onBack) {
         SectionCard(title = "Average food quality score") {
-            ScoreBar("Male patients", state.averageMale ?: 0.0, 100.0)
-            ScoreBar("Female patients", state.averageFemale ?: 0.0, 100.0)
+            state.averageMale?.let { ScoreBar("Male patients", it, 100.0) }
+            state.averageFemale?.let { ScoreBar("Female patients", it, 100.0) }
+            if (state.averageMale == null && state.averageFemale == null) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
         }
         SectionCard(title = "AI data patterns") {
             Text("Only sex and scores are sent to the AI. No names or contact details.", style = MaterialTheme.typography.bodySmall)

@@ -1,5 +1,8 @@
 package com.chesterman.nutritrack.ui.settings
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -33,6 +36,10 @@ fun SettingsScreen(onEditQuestionnaire: () -> Unit, onLoggedOut: () -> Unit, onC
         }
         OutlinedButton(onClick = onEditQuestionnaire, modifier = Modifier.fillMaxWidth()) { Text("Edit my questionnaire") }
         OutlinedButton(onClick = onClinician, modifier = Modifier.fillMaxWidth()) { Text("Clinician dashboard") }
-        Button(onClick = { vm.logout(); onLoggedOut() }, modifier = Modifier.fillMaxWidth()) { Text("Log out") }
+        TextButton(
+            onClick = { vm.logout(); onLoggedOut() },
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Log out") }
     }
 }

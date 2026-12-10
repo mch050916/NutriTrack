@@ -1,5 +1,6 @@
 package com.chesterman.nutritrack.ui.coach
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -170,7 +171,12 @@ fun CoachScreen() {
                 }
             },
             confirmButton = { TextButton(onClick = { showHistory = false }) { Text("Close") } },
-            dismissButton = { TextButton(onClick = { vm.clearHistory(); showHistory = false }) { Text("Clear all") } },
+            dismissButton = {
+                TextButton(
+                    onClick = { vm.clearHistory(); showHistory = false },
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text("Delete all tips") }
+            },
         )
     }
 }

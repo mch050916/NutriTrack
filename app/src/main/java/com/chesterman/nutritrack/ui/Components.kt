@@ -2,6 +2,13 @@
 
 package com.chesterman.nutritrack.ui
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,10 +71,12 @@ fun Page(title: String?, modifier: Modifier = Modifier, content: @Composable Col
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .wrapContentWidth()
+            .widthIn(max = 600.dp) // readable column in landscape / tablets
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        if (title != null) Text(title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
+        if (title != null) Text(title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
         content()
     }
 }
@@ -93,7 +102,7 @@ fun DetailScaffold(title: String, onBack: (() -> Unit)?, content: @Composable Co
 fun SectionCard(title: String? = null, content: @Composable ColumnScope.() -> Unit) {
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
             content()
         }
     }
@@ -110,7 +119,7 @@ fun scoreColor(fraction: Double): Color = when {
 @Composable
 fun ScoreBar(label: String, score: Double, max: Double) {
     val fraction = (score / max).coerceIn(0.0, 1.0)
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.semantics(mergeDescendants = true) {}) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(label, style = MaterialTheme.typography.bodyMedium)
             Text("%.1f / %.0f".format(score, max), style = MaterialTheme.typography.labelLarge)
@@ -128,7 +137,9 @@ fun ScoreBar(label: String, score: Double, max: Double) {
 @Composable
 fun ScoreRing(score: Double, max: Double = 100.0) {
     val fraction = (score / max).coerceIn(0.0, 1.0)
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(160.dp)) {
+    // Grows with the user's font scale (capped) so the number always fits inside the ring.
+    val ringSize = 160.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.6f)
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(ringSize)) {
         CircularProgressIndicator(
             progress = { fraction.toFloat() },
             color = scoreColor(fraction),
@@ -146,7 +157,12 @@ fun ScoreRing(score: Double, max: Double = 100.0) {
 
 @Composable
 fun ErrorText(message: String?) {
-    if (message != null) Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+    if (message != null) Text(
+        message,
+        color = MaterialTheme.colorScheme.error,
+        style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, // read out by TalkBack
+    )
 }
 
 @Composable
