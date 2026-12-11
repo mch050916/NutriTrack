@@ -91,7 +91,7 @@ Requirements: Android Studio (or JDK 17+ and the Android SDK) and a device or em
 
 ```bash
 ./gradlew assembleDebug        # build
-./gradlew testDebugUnitTest    # 16 JVM tests: CSV parsing, hashing, Room DAOs, accounts, login UI (Robolectric)
+./gradlew testDebugUnitTest    # 17 JVM tests: CSV parsing, hashing, Room DAOs, accounts, login UI (Robolectric)
 ```
 
 The AI features need a Gemini API key, which you can get from [Google AI Studio](https://aistudio.google.com/apikey). Add it to `local.properties`, which git ignores:
@@ -133,7 +133,7 @@ The original uni version worked, but had problems that would matter in a real ap
 | Logic spread across screens and helper singletons | MVVM: repositories, ViewModels exposing `StateFlow`, manual DI through `AppContainer` | Each layer can be read and tested on its own |
 | API key in source code | Key read from git-ignored `local.properties`; the app runs without one | Secrets stay out of git |
 | Minimum Android 15 (API 35) | Android 8.0 (API 26) | Runs on almost every phone in use |
-| kapt, no real tests, no CI | KSP, 16 JVM tests, GitHub Actions on every push | Faster builds and changes that can be checked |
+| kapt, no real tests, no CI | KSP, 17 JVM tests, GitHub Actions on every push | Faster builds and changes that can be checked |
 | ~3,700 lines of Kotlin | ~1,800 lines, plus tests | Less code to maintain |
 
 Then an accessibility pass made screen-reader labels, large-font layouts and landscape mode work properly.
